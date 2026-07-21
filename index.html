@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Melody - Harmony of the Ancients | RPG Musik Tradisional</title>
+    <meta name="description"
+        content="Selamatkan melodi nusantara dari ancaman Kabut Kelupaan. Game Android RPG Edukatif bertema alat musik tradisional Indonesia.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wood: {
+                            light: '#2d1e13',
+                            DEFAULT: '#1e140d',
+                            dark: '#140d08'
+                        },
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            hover: '#e6b800',
+                            light: '#f5d76e',
+                            dark: '#aa8c2c'
+                        },
+                        cream: {
+                            DEFAULT: '#fbf6ed',
+                            dark: '#eddcc4'
+                        },
+                        charcoal: {
+                            DEFAULT: '#120c08',
+                            light: '#1f1610'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        goldglow: '0 0 20px rgba(212, 175, 55, 0.25)',
+                        goldglowlg: '0 0 35px rgba(212, 175, 55, 0.45)',
+                        innergold: 'inset 0 0 15px rgba(212, 175, 55, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styling (Batik background, Scrollbar, Custom Transitions) -->
+    <style>
+        /* Custom scrollbar matching etnik palette */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #120c08;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e6b800;
+        }
+
+        /* Repeating batik background overlay pattern */
+        .bg-batik-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z M40 15 L65 40 L40 65 L15 40 Z M40 28 L52 40 L40 52 L28 40 Z' fill='%23d4af37' fill-opacity='0.035'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23d4af37' fill-opacity='0.06'/%3E%3Cpath d='M0 0 L15 0 L0 15 Z M80 0 L65 0 L80 15 Z M0 80 L15 80 L0 65 Z M80 80 L65 80 L80 65 Z' fill='%23d4af37' fill-opacity='0.035'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23d4af37' fill-opacity='0.04'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23d4af37' fill-opacity='0.04'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23d4af37' fill-opacity='0.04'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23d4af37' fill-opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        /* Custom glassmorphism classes */
+        .glass-panel {
+            background: rgba(30, 20, 13, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-panel-heavy {
+            background: rgba(18, 12, 8, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        /* Custom Glow Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(2deg);
+            }
+
+            75% {
+                transform: rotate(-2deg);
+            }
+        }
+
+        .animate-wave {
+            animation: wave 8s ease-in-out infinite;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Active navigation indicator */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-charcoal text-cream font-sans overflow-x-hidden bg-batik-pattern">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-gold via-gold-hover to-cream z-50 transition-all duration-100"
+        style="width: 0%;"></div>
+
+    <!-- 1. HEADER (NAVBAR) -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-panel" id="main-header">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo Section -->
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div
+                    class="relative w-10 h-10 flex items-center justify-center bg-gradient-to-br from-gold to-wood-light rounded-full border border-gold/40 shadow-goldglow group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-solid fa-music text-cream text-lg"></i>
+                    <div class="absolute inset-0 rounded-full border border-gold/10 animate-ping opacity-30"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-heading font-extrabold text-xl tracking-wider text-gradient bg-gradient-to-r from-cream to-gold bg-clip-text text-transparent group-hover:text-gold transition-colors duration-300">Nusantara</span>
+                    <span class="text-xs uppercase tracking-widest text-gold font-semibold -mt-1">Melody</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home"
+                    class="nav-link font-medium text-sm text-cream/90 hover:text-gold transition-colors duration-300">Beranda</a>
+                <a href="#lore"
+                    class="nav-link font-medium text-sm text-cream/90 hover:text-gold transition-colors duration-300">Lore
+                    & Wilayah</a>
+                <a href="#features"
+                    class="nav-link font-medium text-sm text-cream/90 hover:text-gold transition-colors duration-300">Fitur
+                    Utama</a>
+                <a href="#gallery"
+                    class="nav-link font-medium text-sm text-cream/90 hover:text-gold transition-colors duration-300">Galeri</a>
+                <a href="#download"
+                    class="nav-link font-medium text-sm text-cream/90 hover:text-gold transition-colors duration-300">Unduh</a>
+            </nav>
+
+            <!-- CTA Desktop Button -->
+            <div class="hidden md:block">
+                <a href="#download"
+                    class="relative inline-flex items-center justify-center px-6 py-2.5 rounded-full overflow-hidden font-heading font-semibold text-xs tracking-wider text-charcoal bg-gradient-to-r from-gold to-gold-hover shadow-goldglow hover:shadow-goldglowlg hover:scale-105 active:scale-95 transition-all duration-300">
+                    <i class="fa-solid fa-download mr-2"></i>
+                    UNDUH SEKARANG
+                </a>
+            </div>
+
+            <!-- Hamburger Button for Mobile -->
+            <button id="mobile-menu-btn"
+                class="md:hidden text-cream hover:text-gold focus:outline-none transition-colors"
+                aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu Overlay -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full glass-panel-heavy border-t border-gold/10 slide-down transition-all duration-300">
+            <div class="px-6 py-6 flex flex-col space-y-4">
+                <a href="#home"
+                    class="mobile-nav-link text-lg font-medium py-2 border-b border-white/5 hover:text-gold transition-colors">Beranda</a>
+                <a href="#lore"
+                    class="mobile-nav-link text-lg font-medium py-2 border-b border-white/5 hover:text-gold transition-colors">Lore
+                    & Wilayah</a>
+                <a href="#features"
+                    class="mobile-nav-link text-lg font-medium py-2 border-b border-white/5 hover:text-gold transition-colors">Fitur
+                    Utama</a>
+                <a href="#gallery"
+                    class="mobile-nav-link text-lg font-medium py-2 border-b border-white/5 hover:text-gold transition-colors">Galeri</a>
+                <a href="#download"
+                    class="mobile-nav-link text-lg font-medium py-2 border-b border-white/5 hover:text-gold transition-colors">Unduh</a>
+                <a href="#download"
+                    class="mobile-nav-link block text-center py-3 bg-gradient-to-r from-gold to-gold-hover text-charcoal font-heading font-bold rounded-lg shadow-goldglow hover:shadow-goldglowlg transition-all duration-300">
+                    <i class="fa-solid fa-download mr-2"></i> Unduh Sekarang (APK)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+        <!-- Radial shadow overlay for depth -->
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#120c08_95%)] pointer-events-none z-10">
+        </div>
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div
+            class="absolute bottom-1/4 left-0 w-96 h-96 bg-wood-light/30 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+            <!-- Left Side: Copywriting & Tagline -->
+            <div class="lg:col-span-7 flex flex-col items-start space-y-6 text-left">
+                <!-- Golden Badge -->
+                <div
+                    class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest animate-pulse">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>RPG Edukasi Budaya Terbaik 2026</span>
+                </div>
+
+                <!-- Game Title -->
+                <h1 class="font-heading font-extrabold text-5xl md:text-7xl leading-tight text-white tracking-wide">
+                    Harmoni Indah<br>
+                    <span
+                        class="text-gradient bg-gradient-to-r from-gold via-gold-light to-gold-dark bg-clip-text text-transparent text-glow">Nusantara
+                        Melody</span>
+                </h1>
+
+                <!-- Tagline -->
+                <p class="text-base md:text-lg text-cream/80 max-w-xl leading-relaxed">
+                    Alunan melodi tradisional terancam lenyap! Bantu Joko bertualang menerobos <span
+                        class="text-gold font-semibold underline decoration-gold/50 underline-offset-4">Kabut
+                        Kelupaan</span>, kumpulkan instrumen legendaris, dan kembalikan harmoni musik nusantara yang
+                    hilang.
+                </p>
+
+                <!-- CTA Actions -->
+                <div
+                    class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto pt-2">
+                    <a href="#download"
+                        class="group relative flex items-center justify-center px-8 py-4 rounded-xl overflow-hidden bg-gradient-to-r from-gold to-gold-hover text-charcoal font-heading font-bold text-base tracking-wider shadow-goldglow hover:shadow-goldglowlg transition-all duration-300 hover:scale-105 active:scale-95">
+                        <i class="fa-brands fa-android text-xl mr-3 group-hover:animate-bounce"></i>
+                        DOWNLOAD APK
+                        <div
+                            class="absolute inset-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000">
+                        </div>
+                    </a>
+
+                    <a href="#lore"
+                        class="flex items-center justify-center px-8 py-4 rounded-xl border border-gold/30 hover:border-gold hover:bg-gold/5 text-gold hover:text-cream font-medium tracking-wide transition-all duration-300">
+                        <i class="fa-solid fa-circle-play mr-2 text-lg"></i>
+                        Pelajari Lore
+                    </a>
+                </div>
+
+                <!-- Info Badges -->
+                <div
+                    class="flex items-center space-x-6 text-cream/60 text-xs md:text-sm border-t border-gold/15 pt-6 w-full max-w-lg">
+                    <div class="flex items-center"><i class="fa-solid fa-microchip text-gold mr-2"></i> Android 7.0+
+                    </div>
+                    <div class="flex items-center"><i class="fa-solid fa-database text-gold mr-2"></i> ~158 MB File Size
+                    </div>
+                    <div class="flex items-center"><i class="fa-solid fa-graduation-cap text-gold mr-2"></i> Edukasi &
+                        RPG</div>
+                </div>
+            </div>
+
+            <!-- Right Side: Beautiful 2D RPG Mobile Mockup (Landscape) -->
+            <div class="lg:col-span-5 flex justify-center items-center relative w-full">
+                <!-- Glowing Aura behind device -->
+                <div class="absolute inset-0 m-auto w-80 h-48 bg-gold/10 rounded-full blur-[60px] pointer-events-none">
+                </div>
+
+                <!-- Landscape Phone Frame (CSS simulated premium device) -->
+                <div
+                    class="relative w-full max-w-[480px] sm:max-w-[520px] aspect-[16/9] bg-charcoal rounded-[36px] border-[8px] border-wood-light shadow-2xl overflow-hidden animate-float">
+                    
+                    <!-- Left notch / Camera bezel for landscape phone -->
+                    <div
+                        class="absolute left-0 top-1/2 transform -translate-y-1/2 w-4 h-16 bg-wood-light rounded-r-2xl z-30 flex flex-col items-center justify-center space-y-2">
+                        <div class="w-1.5 h-1.5 bg-black rounded-full"></div>
+                        <div class="w-0.5 h-6 bg-black/40 rounded-full"></div>
+                    </div>
+
+                    <!-- Screen Content (Gameplay Screenshot) -->
+                    <div class="w-full h-full relative overflow-hidden bg-gradient-to-b from-indigo-950 to-slate-900">
+                        <img src="Contoh Gameplay.png" alt="Contoh Gameplay Nusantara Melody"
+                            class="w-full h-full object-cover">
+                        
+                        <!-- Premium overlay subtle reflection grid -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Mockup Accent Ornaments -->
+                <div
+                    class="absolute -top-6 -right-6 w-16 h-16 border-t-2 border-r-2 border-gold/30 rounded-tr-3xl pointer-events-none">
+                </div>
+                <div
+                    class="absolute -bottom-6 -left-6 w-16 h-16 border-b-2 border-l-2 border-gold/30 rounded-bl-3xl pointer-events-none">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TENTANG GAME & LORE -->
+    <section id="lore" class="relative py-24 bg-wood-dark/70 border-y border-gold/10">
+        <div class="absolute inset-0 bg-batik-pattern opacity-10 mix-blend-overlay pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-white">
+                    Lore Game & <span class="text-gold">Petualangan Joko</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+                <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                    Legenda mengisahkan harmoni magis yang menjaga Nusantara dari kehancuran. Kini, bayang-bayang
+                    kegelapan yang disebut <strong>Kabut Kelupaan</strong> melenyapkan melodi ini. Ikuti kisah
+                    perjuangan Joko mengarungi 5 wilayah epik.
+                </p>
+            </div>
+
+            <!-- Joko's Character Highlight Card -->
+            <div
+                class="glass-panel rounded-3xl p-6 md:p-10 mb-16 flex flex-col lg:flex-row items-center gap-8 md:gap-12 hover:border-gold/30 transition-all duration-500 shadow-goldglow/10">
+                <div class="w-full lg:w-1/3 flex justify-center">
+                    <div
+                        class="relative p-2 rounded-2xl bg-gradient-to-b from-gold/30 to-wood-light border border-gold/30 overflow-hidden shadow-goldglow">
+                        <!-- Avatar placeholder with beautiful backdrop -->
+                        <div
+                            class="w-64 h-64 bg-charcoal-light rounded-xl overflow-hidden flex items-center justify-center relative">
+                            <!-- Character illustration Image -->
+                            <img src="Karakter UTAMA (2).png" alt="Joko Character"
+                                class="w-56 h-56 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.7)]">
+                            <div
+                                class="absolute bottom-4 left-4 right-4 bg-charcoal/95 border border-gold/30 rounded px-3 py-1 text-center text-xs font-bold text-gold uppercase tracking-widest font-heading">
+                                Joko - Sang Penyelamat Melodi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-2/3 space-y-6">
+                    <h3 class="font-heading font-bold text-2xl md:text-3xl text-gold">Petualangan Sang Penjaga Nada</h3>
+                    <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                        Joko adalah seorang pemuda petualang yang pemberani dan mengemban gelar mulia sebagai <strong>"Penjaga Harmoni"</strong>, dengan misi utama melakukan perjalanan panjang melintasi berbagai wilayah di Indonesia untuk memulihkan harmoni budaya Nusantara yang terganggu akibat hilangnya alat-alat musik tradisional.
+                        <br><br>
+                        Dalam perjalanannya, Joko bertugas mengeksplorasi setiap daerah untuk berinteraksi dengan karakter <em>Non-Playable Character</em> (NPC), mempelajari informasi budaya lokal, dan menyelesaikan berbagai misi kuis edukasi demi mengumpulkan kembali puluhan instrumen musik yang hilang.
+                        <br><br>
+                        Secara gameplay dalam sistem permainan 2D Turn-Based RPG ini, Joko tidak menggunakan pedang atau senjata tajam, melainkan memanfaatkan secara langsung alat-alat musik tradisional yang telah ia kumpulkan sebagai senjata utamanya untuk menembakkan energi sihir gelombang suara.
+                        <br><br>
+                        Pemain akan sepenuhnya mengendalikan Joko untuk melawan monster-monster manifestasi perusak budaya melalui mekanisme pertarungan giliran yang mengandalkan <strong>Weakness System</strong> berbasis klasifikasi alat musik, sekaligus mengumpulkan <em>Experience Point</em> (EXP) dari setiap kemenangan dan quest untuk secara bertahap meningkatkan level serta atribut bertarungnya (HP, ATK, dan DEF).
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                        <div class="p-3 bg-charcoal/40 rounded-xl border border-white/5 text-center">
+                            <span class="block text-2xl font-bold text-gold">5</span>
+                            <span class="text-[10px] uppercase text-cream/60 tracking-wider">Wilayah Eksotis</span>
+                        </div>
+                        <div class="p-3 bg-charcoal/40 rounded-xl border border-white/5 text-center">
+                            <span class="block text-2xl font-bold text-gold">20</span>
+                            <span class="text-[10px] uppercase text-cream/60 tracking-wider">Alat Musik Asli</span>
+                        </div>
+                        <div class="p-3 bg-charcoal/40 rounded-xl border border-white/5 text-center">
+                            <span class="block text-2xl font-bold text-gold">20</span>
+                            <span class="text-[10px] uppercase text-cream/60 tracking-wider">Elemen Suara</span>
+                        </div>
+                        <div class="p-3 bg-charcoal/40 rounded-xl border border-white/5 text-center">
+                            <span class="block text-2xl font-bold text-gold">100%</span>
+                            <span class="text-[10px] uppercase text-cream/60 tracking-wider">Karya Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region Explorer Heading -->
+            <h3 class="font-heading font-bold text-xl md:text-2xl text-center text-white mb-8">
+                Jelajahi 5 Wilayah Misi Joko
+            </h3>
+
+            <!-- Region Cards Container -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+                <!-- Region 1: Sumatera -->
+                <div onclick="selectRegion('sumatera')" id="card-sumatera"
+                    class="region-card group cursor-pointer glass-panel rounded-2xl p-5 border-l-4 border-l-emerald-500 hover:border-gold transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-4 -bottom-4 text-emerald-500/10 text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-tree"></i></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="text-[10px] font-bold tracking-widest text-emerald-400 uppercase font-heading">Wilayah
+                            1</span>
+                        <i class="fa-solid fa-compass text-emerald-500 text-sm"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-1 group-hover:text-gold transition-colors">
+                        Sumatera</h4>
+                    <p class="text-xs text-cream/60 line-clamp-2">Lembah hijau berkabut rimbun tempat Hasapi legendaris
+                        disembunyikan.</p>
+                </div>
+
+                <!-- Region 2: Jawa -->
+                <div onclick="selectRegion('jawa')" id="card-jawa"
+                    class="region-card group cursor-pointer glass-panel rounded-2xl p-5 border-l-4 border-l-gold hover:border-gold transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-4 -bottom-4 text-gold/10 text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-landmark"></i></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="text-[10px] font-bold tracking-widest text-gold-light uppercase font-heading">Wilayah
+                            2</span>
+                        <i class="fa-solid fa-compass text-gold text-sm"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-1 group-hover:text-gold transition-colors">
+                        Jawa</h4>
+                    <p class="text-xs text-cream/60 line-clamp-2">Keraton megah kuno tempat nada suci Angklung dan
+                        Gamelan bergema.</p>
+                </div>
+
+                <!-- Region 3: Kalimantan -->
+                <div onclick="selectRegion('kalimantan')" id="card-kalimantan"
+                    class="region-card group cursor-pointer glass-panel rounded-2xl p-5 border-l-4 border-l-sky-500 hover:border-gold transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-4 -bottom-4 text-sky-500/10 text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-water"></i></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-bold tracking-widest text-sky-400 uppercase font-heading">Wilayah
+                            3</span>
+                        <i class="fa-solid fa-compass text-sky-500 text-sm"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-1 group-hover:text-gold transition-colors">
+                        Kalimantan</h4>
+                    <p class="text-xs text-cream/60 line-clamp-2">Hutan hujan dengan sungai mengalir di mana instrumen
+                        Sapek bergema indah.</p>
+                </div>
+
+                <!-- Region 4: Sulawesi, Bali, NTT -->
+                <div onclick="selectRegion('sulawesi')" id="card-sulawesi"
+                    class="region-card group cursor-pointer glass-panel rounded-2xl p-5 border-l-4 border-l-rose-500 hover:border-gold transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-4 -bottom-4 text-rose-500/10 text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-ship"></i></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-bold tracking-widest text-rose-400 uppercase font-heading">Wilayah
+                            4</span>
+                        <i class="fa-solid fa-compass text-rose-500 text-sm"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-1 group-hover:text-gold transition-colors">
+                        Sulawesi, Bali, NTT</h4>
+                    <p class="text-xs text-cream/60 line-clamp-2">Pesisir maritim nan elok pelindung simfoni magis alat
+                        musik Rawana Rebana Sulawesi.</p>
+                </div>
+
+                <!-- Region 5: Papua -->
+                <div onclick="selectRegion('papua')" id="card-papua"
+                    class="region-card group cursor-pointer glass-panel rounded-2xl p-5 border-l-4 border-l-purple-500 hover:border-gold transition-all duration-300 transform hover:-translate-y-2 relative overflow-hidden">
+                    <div
+                        class="absolute -right-4 -bottom-4 text-purple-500/10 text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-mountain"></i></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span
+                            class="text-[10px] font-bold tracking-widest text-purple-400 uppercase font-heading">Wilayah
+                            5</span>
+                        <i class="fa-solid fa-compass text-purple-500 text-sm"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-white mb-1 group-hover:text-gold transition-colors">
+                        Papua</h4>
+                    <p class="text-xs text-cream/60 line-clamp-2">Puncak gunung salju abadi penjaga tabuhan mistis
+                        alat musik Triton kuno.</p>
+                </div>
+            </div>
+
+            <!-- Region Detail Display Panel -->
+            <div id="region-detail"
+                class="glass-panel-heavy rounded-3xl p-6 md:p-8 border border-gold/30 shadow-goldglow relative overflow-hidden transition-all duration-500 min-h-[300px]">
+                <div class="absolute right-0 top-0 w-80 h-80 bg-gold/5 rounded-full blur-[80px] pointer-events-none">
+                </div>
+                <!-- Dynamic Content Loaded by JS -->
+                <div class="flex flex-col lg:flex-row items-center gap-8" id="region-detail-content">
+                    <!-- Default State is Sumatera -->
+                    <div class="w-full lg:w-1/3 flex flex-col items-center text-center">
+                        <div
+                            class="relative w-44 h-44 bg-wood/80 border border-gold/30 rounded-2xl flex items-center justify-center shadow-innergold">
+                            <!-- Sumatera visual mockup representation -->
+                            <i class="fa-solid fa-guitar text-gold text-7xl animate-float"></i>
+                            <div class="absolute bottom-2 right-2 text-xs font-semibold text-emerald-400">Hasapi</div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-2/3 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span
+                                class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase rounded-md border border-emerald-500/30">Wilayah
+                                Sumatera</span>
+                            <span class="text-cream/50 text-xs">Tingkat Kesulitan: Sedang</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-2xl md:text-3xl text-white">Lembah Sunyi Barisan</h4>
+                        <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                            Di dataran tinggi tanah Batak dan perbukitan Minang yang berkabut, Joko harus menelusuri
+                            rahasia nenek moyang untuk menemukan instrumen <strong>Hasapi</strong> (kecapi tradisional
+                            Batak) dan mendengarkan hembusan angin <strong>Saluang</strong> (seruling bambu Minang).
+                            Miasma Kabut Kelupaan di sini menyebabkan penduduk melupakan cara bersyukur atas kesuburan
+                            alam melalui lantunan musik daerah.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span
+                                class="px-2.5 py-1 bg-charcoal/60 border border-gold/20 rounded-md text-xs text-gold"><i
+                                    class="fa-solid fa-guitar mr-1.5"></i> Hasapi (Chordophone)</span>
+                            <span
+                                class="px-2.5 py-1 bg-charcoal/60 border border-gold/20 rounded-md text-xs text-gold"><i
+                                    class="fa-solid fa-wind mr-1.5"></i> Saluang (Aerophone)</span>
+                            <span
+                                class="px-2.5 py-1 bg-charcoal/60 border border-gold/20 rounded-md text-xs text-emerald-400"><i
+                                    class="fa-solid fa-shield-halved mr-1.5"></i> Imunitas Elemen Tanah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. FITUR UNGGULAN -->
+    <section id="features" class="py-24 relative overflow-hidden bg-charcoal">
+        <div
+            class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-white">
+                    Fitur Unggulan <span class="text-gold">Nusantara Melody</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+                <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                    Eksplorasi perpaduan memikat antara hiburan RPG interaktif dan pelestarian kekayaan budaya
+                    Nusantara.
+                </p>
+            </div>
+
+            <!-- 3 Column Feature Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Column 1: 20 Alat Musik Asli -->
+                <div
+                    class="glass-panel rounded-3xl p-8 hover:border-gold/40 transition-all duration-300 flex flex-col justify-between hover:shadow-goldglow group">
+                    <div class="space-y-6">
+                        <div
+                            class="w-14 h-14 bg-gold/10 border border-gold/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-innergold">
+                            <i class="fa-solid fa-sliders text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white group-hover:text-gold transition-colors">
+                            20 Alat Musik Asli</h3>
+                        <p class="text-cream/70 text-sm leading-relaxed">
+                            Temukan dan pelajari ensiklopedia digital dari 20 alat musik adat Indonesia secara mendalam.
+                            Setiap alat musik memiliki audio berkualitas tinggi yang direkam langsung dari instrumen
+                            aslinya.
+                        </p>
+
+                        <!-- Mini Interactive Instrument List -->
+                        <div class="space-y-2 pt-2">
+                            <div
+                                class="flex items-center space-x-3 bg-charcoal/50 border border-white/5 rounded-xl p-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-wood/60 border border-gold/30 flex items-center justify-center overflow-hidden p-0.5 shadow-innergold">
+                                    <img src="AlatMusik Pixel/Hasapi Sumatera.png" alt="Hasapi" class="w-full h-full object-contain">
+                                </div>
+                                <div class="text-left">
+                                    <h5 class="text-xs font-bold text-white">Hasapi & Sasando</h5>
+                                    <p class="text-[9px] text-cream/50">Dawai Petik (Chordophone)</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center space-x-3 bg-charcoal/50 border border-white/5 rounded-xl p-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-wood/60 border border-gold/30 flex items-center justify-center overflow-hidden p-0.5 shadow-innergold">
+                                    <img src="AlatMusik Pixel/Angklung Jawa.png" alt="Angklung" class="w-full h-full object-contain">
+                                </div>
+                                <div class="text-left">
+                                    <h5 class="text-xs font-bold text-white">Angklung & Saluang</h5>
+                                    <p class="text-[9px] text-cream/50">Goyangan & Tiupan (Idiophone & Aerophone)</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center space-x-3 bg-charcoal/50 border border-white/5 rounded-xl p-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-wood/60 border border-gold/30 flex items-center justify-center overflow-hidden p-0.5 shadow-innergold">
+                                    <img src="AlatMusik Pixel/Tifa Papua.png" alt="Tifa" class="w-full h-full object-contain">
+                                </div>
+                                <div class="text-left">
+                                    <h5 class="text-xs font-bold text-white">Tifa & Gendang</h5>
+                                    <p class="text-[9px] text-cream/50">Pukulan Kulit (Membranophone)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Sistem Battle RPG -->
+                <div
+                    class="glass-panel rounded-3xl p-8 hover:border-gold/40 transition-all duration-300 flex flex-col justify-between hover:shadow-goldglow group">
+                    <div class="space-y-6">
+                        <div
+                            class="w-14 h-14 bg-gold/10 border border-gold/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-innergold">
+                            <i class="fa-solid fa-burst text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white group-hover:text-gold transition-colors">
+                            Battle Elemen RPG</h3>
+                        <p class="text-cream/70 text-sm leading-relaxed">
+                            Gunakan mekanik formasi taktis berbasis elemen suara tradisional untuk menundukkan monster
+                            Kabut Kelupaan secara strategis.
+                        </p>
+
+                        <!-- Counter system diagram visualization -->
+                        <div
+                            class="bg-charcoal/50 border border-gold/20 rounded-2xl p-4 flex flex-col items-center space-y-4">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-gold">Siklus Elemen Suara</h4>
+
+                            <!-- Diagram grid -->
+                            <div class="relative w-full h-36 flex items-center justify-center">
+                                <!-- Elements nodes -->
+                                <div
+                                    class="absolute top-0 text-[10px] px-2.5 py-1 bg-wood border border-gold/30 rounded font-semibold text-white">
+                                    <i class="fa-solid fa-guitar mr-1 text-gold"></i>Chordophone
+                                </div>
+                                <div
+                                    class="absolute right-0 text-[10px] px-2.5 py-1 bg-wood border border-gold/30 rounded font-semibold text-white">
+                                    <i class="fa-solid fa-wind mr-1 text-gold"></i>Aerophone
+                                </div>
+                                <div
+                                    class="absolute bottom-0 text-[10px] px-2.5 py-1 bg-wood border border-gold/30 rounded font-semibold text-white">
+                                    <i class="fa-solid fa-cubes mr-1 text-gold"></i>Idiophone
+                                </div>
+                                <div
+                                    class="absolute left-0 text-[10px] px-2.5 py-1 bg-wood border border-gold/30 rounded font-semibold text-white">
+                                    <i class="fa-solid fa-drum mr-1 text-gold"></i>Membranophone
+                                </div>
+
+                                <!-- Connecting lines overlay -->
+                                <svg viewBox="0 0 100 100"
+                                    class="w-full h-full absolute inset-0 pointer-events-none opacity-40">
+                                    <path d="M 50 25 Q 75 25 75 40" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                                    <path d="M 75 60 Q 75 75 50 75" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                                    <path d="M 50 75 Q 25 75 25 60" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                                    <path d="M 25 40 Q 25 25 50 25" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                                </svg>
+                            </div>
+                            <span class="text-[9px] text-cream/50 text-center">Setiap klasifikasi suara meng-counter
+                                klasifikasi lainnya.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Edukasi & Kuis Kebudayaan (Interactive Mini Quiz) -->
+                <div
+                    class="glass-panel rounded-3xl p-8 hover:border-gold/40 transition-all duration-300 flex flex-col justify-between hover:shadow-goldglow-disabled border-gold/30 shadow-goldglow/10">
+                    <div class="space-y-6">
+                        <div
+                            class="w-14 h-14 bg-gold/10 border border-gold/30 rounded-2xl flex items-center justify-center shadow-innergold">
+                            <i class="fa-solid fa-graduation-cap text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white">Kuis Kebudayaan</h3>
+                        <p class="text-cream/75 text-sm leading-relaxed">
+                            Uji wawasan kebudayaan nusantaramu secara langsung di sini! Lawan kekuatan Kabut Kelupaan
+                            dengan menjawab kuis instrumen daerah berikut.
+                        </p>
+
+                        <!-- JS Powered Quiz Container -->
+                        <div id="quiz-container" class="bg-charcoal/95 border border-gold/30 rounded-2xl p-5 space-y-4">
+                            <!-- Question Screen -->
+                            <div id="quiz-question-screen">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span
+                                        class="text-[9px] bg-gold/10 text-gold border border-gold/20 px-2 py-0.5 rounded font-mono font-bold"
+                                        id="quiz-progress-text">Pertanyaan 1 dari 3</span>
+                                    <span class="text-[10px] text-cream/50" id="quiz-score-indicator">Skor: 0</span>
+                                </div>
+                                <h4 class="text-xs font-bold text-white mb-4 leading-relaxed" id="quiz-question-text">
+                                    Manakah alat musik petik tradisional asal Danau Toba yang terbuat dari kayu?
+                                </h4>
+                                <!-- Options list -->
+                                <div class="space-y-2" id="quiz-options-container">
+                                    <button onclick="submitAnswer(0)"
+                                        class="w-full text-left text-xs bg-wood/50 hover:bg-wood border border-white/10 hover:border-gold/50 rounded-xl p-3 text-cream/90 transition-all duration-200 cursor-pointer">
+                                        A. Angklung
+                                    </button>
+                                    <button onclick="submitAnswer(1)"
+                                        class="w-full text-left text-xs bg-wood/50 hover:bg-wood border border-white/10 hover:border-gold/50 rounded-xl p-3 text-cream/90 transition-all duration-200 cursor-pointer">
+                                        B. Hasapi
+                                    </button>
+                                    <button onclick="submitAnswer(2)"
+                                        class="w-full text-left text-xs bg-wood/50 hover:bg-wood border border-white/10 hover:border-gold/50 rounded-xl p-3 text-cream/90 transition-all duration-200 cursor-pointer">
+                                        C. Tifa
+                                    </button>
+                                    <button onclick="submitAnswer(3)"
+                                        class="w-full text-left text-xs bg-wood/50 hover:bg-wood border border-white/10 hover:border-gold/50 rounded-xl p-3 text-cream/90 transition-all duration-200 cursor-pointer">
+                                        D. Sasando
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Results Screen (Hidden initially) -->
+                            <div id="quiz-result-screen" class="hidden text-center py-4 space-y-4">
+                                <div
+                                    class="w-16 h-16 bg-gold/10 border border-gold/30 rounded-full flex items-center justify-center mx-auto text-gold text-2xl animate-bounce">
+                                    <i class="fa-solid fa-trophy" id="quiz-result-icon"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white uppercase tracking-wider"
+                                        id="quiz-result-title">Selesai!</h4>
+                                    <p class="text-xs text-cream/70 mt-1" id="quiz-result-desc">Wawasan nusantaramu
+                                        cukup mengesankan!</p>
+                                </div>
+                                <div class="text-3xl font-extrabold text-gold tracking-wider" id="quiz-final-score">
+                                    3 / 3
+                                </div>
+                                <button onclick="resetQuiz()"
+                                    class="px-5 py-2 bg-gradient-to-r from-gold to-gold-hover text-charcoal text-xs font-bold tracking-wider rounded-lg shadow-goldglow hover:shadow-goldglowlg hover:scale-105 active:scale-95 transition-all duration-300">
+                                    Main Lagi <i class="fa-solid fa-rotate-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERI GAMEPLAY -->
+    <section id="gallery" class="py-24 relative bg-wood-dark/70 border-y border-gold/10">
+        <div class="absolute inset-0 bg-batik-pattern opacity-10 mix-blend-overlay pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-white">
+                    Galeri <span class="text-gold">Gameplay RPG</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+                <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                    Lihat cuplikan petualangan penuh warna, detail ensiklopedia instrumen, serta pertempuran taktis yang
+                    menantang.
+                </p>
+            </div>
+
+            <!-- Image Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Gallery Item 1: Menu Inventory -->
+                <div class="group relative rounded-3xl overflow-hidden border border-gold/15 bg-charcoal shadow-lg hover:border-gold/50 cursor-pointer transition-all duration-500 hover:shadow-goldglow"
+                    onclick="openLightbox(0)">
+                    <div
+                        class="aspect-video w-full relative overflow-hidden bg-indigo-950 flex items-center justify-center">
+                        <!-- Gameplay image -->
+                        <img src="Inventory.png" alt="Menu Inventory & Koleksi" class="w-full h-full object-cover">
+
+                        <!-- Overlay zoom effect -->
+                        <div
+                            class="absolute inset-0 bg-charcoal/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col space-y-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                            <span class="font-heading text-sm font-semibold text-white">Menu Inventory</span>
+                            <span class="text-[10px] text-gold uppercase tracking-wider">Periksa detail & trivia alat
+                                musik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2: Persiapan Battle -->
+                <div class="group relative rounded-3xl overflow-hidden border border-gold/15 bg-charcoal shadow-lg hover:border-gold/50 cursor-pointer transition-all duration-500 hover:shadow-goldglow"
+                    onclick="openLightbox(1)">
+                    <div
+                        class="aspect-video w-full relative overflow-hidden bg-emerald-950 flex items-center justify-center">
+                        <!-- Gameplay image -->
+                        <img src="Persiapan Battle.png" alt="Persiapan Battle & Formasi" class="w-full h-full object-cover">
+
+                        <!-- Overlay zoom effect -->
+                        <div
+                            class="absolute inset-0 bg-charcoal/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col space-y-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                            <span class="font-heading text-sm font-semibold text-white">Persiapan Battle</span>
+                            <span class="text-[10px] text-gold uppercase tracking-wider">Atur strategi formasi
+                                instrumen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3: Boss Fight -->
+                <div class="group relative rounded-3xl overflow-hidden border border-gold/15 bg-charcoal shadow-lg hover:border-gold/50 cursor-pointer transition-all duration-500 hover:shadow-goldglow"
+                    onclick="openLightbox(2)">
+                    <div
+                        class="aspect-video w-full relative overflow-hidden bg-rose-950 flex items-center justify-center">
+                        <!-- Gameplay image -->
+                        <img src="Contoh Gameplay.png" alt="Pertempuran Melawan Kabut Kelupaan" class="w-full h-full object-cover">
+
+                        <!-- Overlay zoom effect -->
+                        <div
+                            class="absolute inset-0 bg-charcoal/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col space-y-2">
+                            <div
+                                class="w-12 h-12 rounded-full bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                            <span class="font-heading text-sm font-semibold text-white">Boss Fight</span>
+                            <span class="text-[10px] text-gold uppercase tracking-wider">Hadapi Miasma Spectre di arena
+                                turn-based</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. SECTION DOWNLOAD & PERSYARATAN -->
+    <section id="download" class="py-24 relative overflow-hidden bg-charcoal">
+        <div class="absolute top-1/4 right-0 w-80 h-80 bg-gold/5 rounded-full blur-[80px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-0 w-80 h-80 bg-wood-light/20 rounded-full blur-[80px] pointer-events-none">
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-20">
+            <!-- Glassmorphism Container with Gold Borders -->
+            <div
+                class="glass-panel rounded-3xl p-8 md:p-12 border-2 border-gold/30 shadow-goldglow flex flex-col md:flex-row items-center gap-10">
+
+                <!-- Left side: Download CTA Area -->
+                <div class="w-full md:w-1/2 space-y-6 text-left">
+                    <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-white">
+                        Dapatkan Game <br><span class="text-gold">Nusantara Melody</span>
+                    </h2>
+                    <p class="text-cream/80 text-sm leading-relaxed">
+                        Mulailah langkah pertamamu dalam melestarikan harmoni melodi nusantara yang legendaris sekarang
+                        juga! Unduh file APK Android yang aman langsung di bawah ini.
+                    </p>
+
+                    <div class="space-y-4">
+                        <a href="https://drive.google.com/file/d/1QUVLJhYqFbXwh2cv8okReicpd37IX9r7/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+                            class="relative group flex items-center justify-center w-full px-6 py-4 bg-gradient-to-r from-gold to-gold-hover text-charcoal font-heading font-extrabold text-base tracking-wider rounded-xl shadow-goldglow hover:shadow-goldglowlg hover:scale-102 transition-all duration-300 cursor-pointer">
+                            <i class="fa-brands fa-android text-2xl mr-3"></i>
+                            UNDUH APK BETA AKHIR
+                            <span
+                                class="absolute -top-3 right-4 px-2 py-0.5 bg-charcoal text-gold text-[9px] font-bold tracking-widest uppercase rounded border border-gold/30">Beta
+                                Release</span>
+                        </a>
+
+                        <!-- File Info Block -->
+                        <div
+                            class="grid grid-cols-3 gap-2 text-center text-[10px] text-cream/50 bg-charcoal/40 rounded-xl p-3 border border-white/5">
+                            <div>
+                                <span class="block text-cream/90 font-bold">Ukuran File</span>
+                                158 MB
+                            </div>
+                            <div class="border-x border-white/5">
+                                <span class="block text-cream/90 font-bold">Versi APK</span>
+                                Beta Akhir
+                            </div>
+                            <div>
+                                <span class="block text-cream/90 font-bold">Lisensi</span>
+                                Gratis / Edukatif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Minimum Specs Table -->
+                <div class="w-full md:w-1/2 space-y-5">
+                    <h3 class="font-heading font-bold text-lg text-white border-b border-gold/20 pb-2">
+                        <i class="fa-solid fa-microchip text-gold mr-2"></i> Spesifikasi Minimum Android
+                    </h3>
+
+                    <!-- Specs Table -->
+                    <div class="overflow-hidden border border-white/5 rounded-xl text-xs bg-charcoal/50">
+                        <table class="w-full border-collapse">
+                            <tbody>
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-gold w-1/3">Sistem Operasi</td>
+                                    <td class="px-4 py-3 text-cream/80">Android 7.0 (Nougat) atau lebih baru</td>
+                                </tr>
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-gold">Memori (RAM)</td>
+                                    <td class="px-4 py-3 text-cream/80">3 GB RAM (Direkomendasikan 4 GB RAM)</td>
+                                </tr>
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-gold">Prosesor (CPU)</td>
+                                    <td class="px-4 py-3 text-cream/80">Octa-core 1.8 GHz atau setingkat</td>
+                                </tr>
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-gold">Penyimpanan</td>
+                                    <td class="px-4 py-3 text-cream/80">Minimal 250 MB ruang penyimpanan kosong</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 transition-colors">
+                                    <td class="px-4 py-3 font-semibold text-gold">Kartu Grafis</td>
+                                    <td class="px-4 py-3 text-cream/80">Adreno 506 / Mali-G51 MP1 atau setara</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="relative bg-charcoal-light border-t border-gold/15 text-cream/80 overflow-hidden">
+        <!-- Repeating batik footer border pattern -->
+        <div class="w-full h-3 bg-gradient-to-r from-gold via-gold-dark to-gold"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-12 relative z-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+                <!-- Brand section (Col 1-4) -->
+                <div class="md:col-span-4 space-y-4">
+                    <a href="#home" class="flex items-center space-x-3 group">
+                        <div
+                            class="w-8 h-8 flex items-center justify-center bg-gradient-to-br from-gold to-wood rounded-full border border-gold/30">
+                            <i class="fa-solid fa-music text-cream text-xs"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-extrabold text-lg tracking-wider text-white">Nusantara</span>
+                            <span
+                                class="text-[10px] uppercase tracking-widest text-gold font-semibold -mt-1">Melody</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-cream/60 leading-relaxed max-w-sm">
+                        Game Android RPG petualangan edukasi bertema kekayaan instrumen alat musik tradisional
+                        Nusantara. Selamatkan musik nusantara dari kepunahan budaya.
+                    </p>
+                </div>
+
+                <!-- Navigation Quick links (Col 5-8) -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-heading font-bold text-sm text-gold tracking-widest uppercase">Navigasi Landing Page
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <a href="#home" class="hover:text-gold transition-colors duration-200"><i
+                                class="fa-solid fa-chevron-right mr-1.5 text-[8px] text-gold"></i> Beranda</a>
+                        <a href="#lore" class="hover:text-gold transition-colors duration-200"><i
+                                class="fa-solid fa-chevron-right mr-1.5 text-[8px] text-gold"></i> Lore & Wilayah</a>
+                        <a href="#features" class="hover:text-gold transition-colors duration-200"><i
+                                class="fa-solid fa-chevron-right mr-1.5 text-[8px] text-gold"></i> Fitur Utama</a>
+                        <a href="#gallery" class="hover:text-gold transition-colors duration-200"><i
+                                class="fa-solid fa-chevron-right mr-1.5 text-[8px] text-gold"></i> Galeri</a>
+                        <a href="#download" class="hover:text-gold transition-colors duration-200"><i
+                                class="fa-solid fa-chevron-right mr-1.5 text-[8px] text-gold"></i> Unduh APK</a>
+                    </div>
+                </div>
+
+                <!-- Developer/Student profile section (Col 9-12) -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-heading font-bold text-sm text-gold tracking-widest uppercase"><i
+                            class="fa-solid fa-users mr-1.5"></i> Tim Pengembang</h4>
+                    <div class="bg-charcoal/80 rounded-xl p-4 border border-white/5 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-cream/50">Developer Name:</span>
+                            <span class="text-white font-semibold">Muhammad Rizqi Raihan Firdaus</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-cream/50">NIM:</span>
+                            <span class="text-white font-mono font-semibold">22040700066</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-cream/50">Universitas:</span>
+                            <span class="text-white font-semibold text-right">Universitas Muhammadiyah Jakarta</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div
+                class="border-t border-white/5 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/40">
+                <p>&copy; 2026 Nusantara Melody. Hak Cipta Dilindungi Undang-Undang.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-gold transition-colors"><i
+                            class="fa-brands fa-github text-base"></i></a>
+                    <a href="#" class="hover:text-gold transition-colors"><i
+                            class="fa-brands fa-youtube text-base"></i></a>
+                    <a href="#" class="hover:text-gold transition-colors"><i
+                            class="fa-brands fa-instagram text-base"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY SCREENSHOTS -->
+    <div id="lightbox"
+        class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <!-- Close Button -->
+        <button onclick="closeLightbox()"
+            class="absolute top-6 right-6 text-white hover:text-gold text-3xl focus:outline-none transition-colors"
+            aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Previous Button -->
+        <button onclick="prevImage()"
+            class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gold text-3xl focus:outline-none transition-colors p-2"
+            aria-label="Previous Image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Next Button -->
+        <button onclick="nextImage()"
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gold text-3xl focus:outline-none transition-colors p-2"
+            aria-label="Next Image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Main Content Area -->
+        <div class="max-w-4xl max-h-[80vh] w-full flex flex-col items-center">
+            <!-- Custom rendered mockup shown dynamically inside lightbox container -->
+            <div id="lightbox-image-container"
+                class="w-full aspect-video rounded-2xl border border-gold/30 overflow-hidden shadow-goldglow shadow-2xl relative">
+                <!-- Inner mockups will be injected dynamically -->
+            </div>
+            <!-- Caption -->
+            <h4 id="lightbox-caption" class="text-white font-heading font-bold text-lg mt-6 text-center">Menu Inventory
+            </h4>
+            <p id="lightbox-description" class="text-gold text-xs mt-1 uppercase tracking-wider font-mono">Periksa
+                detail & trivia alat musik</p>
+        </div>
+    </div>
+
+    <!-- Javascript Controls (Interactive features) -->
+    <script>
+        // 1. Mobile Menu Toggling
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                hamburgerIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                hamburgerIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hamburgerIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // 2. Scroll progress indicator & Header opacity change on scroll
+        const scrollProgress = document.getElementById('scroll-progress');
+        const mainHeader = document.getElementById('main-header');
+
+        window.addEventListener('scroll', () => {
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const percentage = totalHeight > 0 ? (window.pageYOffset / totalHeight) * 100 : 0;
+            scrollProgress.style.width = percentage + '%';
+
+            if (window.scrollY > 20) {
+                mainHeader.classList.remove('py-4');
+                mainHeader.classList.add('py-2', 'bg-charcoal/90');
+            } else {
+                mainHeader.classList.remove('py-2', 'bg-charcoal/90');
+                mainHeader.classList.add('py-4');
+            }
+        });
+
+        // 3. Interactive Region Selection Details
+        const regionDetailsData = {
+            sumatera: {
+                title: "Lembah Sunyi Barisan",
+                subtitle: "Wilayah Sumatera",
+                badgeColor: "emerald",
+                difficulty: "Sedang",
+                description: "Di dataran tinggi tanah Batak dan perbukitan Minang yang berkabut, Joko harus menelusuri rahasia nenek moyang untuk menemukan instrumen <strong>Hasapi</strong> (kecapi tradisional Batak) dan mendengarkan hembusan angin <strong>Saluang</strong> (seruling bambu Minang). Miasma Kabut Kelupaan di sini menyebabkan penduduk melupakan cara bersyukur atas kesuburan alam melalui lantunan musik daerah.",
+                image: "AlatMusik Pixel/Hasapi Sumatera.png",
+                instrument: "Hasapi",
+                elements: [
+                    { name: "Hasapi (Chordophone)", icon: "fa-guitar", type: "gold" },
+                    { name: "Saluang (Aerophone)", icon: "fa-wind", type: "gold" },
+                    { name: "Imunitas Elemen Tanah", icon: "fa-shield-halved", type: "emerald" }
+                ]
+            },
+            jawa: {
+                title: "Keraton Kencana Singhasari",
+                subtitle: "Wilayah Jawa",
+                badgeColor: "gold",
+                difficulty: "Mudah",
+                description: "Menghadirkan pesona alun-alun keraton kuno yang terselimuti kebisuan. Misi Joko adalah menggoyang <strong>Angklung</strong> magis dan melantunkan nada perkusi <strong>Gamelan</strong> pusaka untuk memecah keheningan mistis. Tantangan di sini berfokus pada ketepatan ketukan ritme instrumen Idiophone.",
+                image: "AlatMusik Pixel/Angklung Jawa.png",
+                instrument: "Angklung",
+                elements: [
+                    { name: "Angklung (Idiophone)", icon: "fa-cubes", type: "gold" },
+                    { name: "Gamelan (Idiophone)", icon: "fa-cubes", type: "gold" },
+                    { name: "Imunitas Elemen Logam", icon: "fa-shield-halved", type: "gold" }
+                ]
+            },
+            kalimantan: {
+                title: "Hulu Sungai Khatulistiwa",
+                subtitle: "Wilayah Kalimantan",
+                badgeColor: "sky",
+                difficulty: "Tinggi",
+                description: "Melintasi sungai arung jeram yang deras dan rimba belantara Dayak. Joko mengarungi perahu kayu sambil merdu memetik instrumen <strong>Sapek</strong> di tengah serangan monster air perusak jembatan nada. Elemen Chordophone di sini mendapatkan penguat sinergi di atas medan air.",
+                image: "AlatMusik Pixel/Sapek Kalimantan.png",
+                instrument: "Sapek",
+                elements: [
+                    { name: "Sapek (Chordophone)", icon: "fa-guitar", type: "gold" },
+                    { name: "Tuma (Membranophone)", icon: "fa-drum", type: "gold" },
+                    { name: "Imunitas Elemen Air", icon: "fa-shield-halved", type: "sky" }
+                ]
+            },
+            sulawesi: {
+                title: "Pesisir Melodi Phinisi",
+                subtitle: "Wilayah Sulawesi, Bali, NTT",
+                badgeColor: "rose",
+                difficulty: "Sedang",
+                description: "Perjalanan laut membawa Joko ke pelabuhan kapal kayu legendaris. Di sini, ia harus merangkai tatanan balok kayu nada instrumen <strong>Rawana Rebana Sulawesi</strong> untuk mengaktifkan mercusuar penolak kabut. Elemen tiup Aerophone juga membantunya mengendalikan angin pelayaran.",
+                image: "AlatMusik Pixel/Rawana Rebana Sulawesi.png",
+                instrument: "Rawana Rebana Sulawesi",
+                elements: [
+                    { name: "Rawana Rebana Sulawesi (Membranophone)", icon: "fa-drum", type: "gold" },
+                    { name: "Keso-keso (Chordophone)", icon: "fa-guitar", type: "gold" },
+                    { name: "Imunitas Elemen Angin", icon: "fa-shield-halved", type: "rose" }
+                ]
+            },
+            papua: {
+                title: "Puncak Cartenz Bersalju",
+                subtitle: "Wilayah Papua",
+                badgeColor: "purple",
+                difficulty: "Legendaris",
+                description: "Mendaki lereng tebing terjal tertinggi yang diselimuti salju dan es tebal. Pada puncak yang beku, Joko harus menabuh kendang <strong>Triton</strong> suci dengan kencang agar getarannya memecah es pembungkus melodi sakral. Miasma di sini sangat kuat dan memerlukan ketangkasan level tinggi.",
+                image: "AlatMusik Pixel/Triton Papua.png",
+                instrument: "Triton",
+                elements: [
+                    { name: "Triton (Aerophone)", icon: "fa-wind", type: "gold" },
+                    { name: "Pikon (Aerophone)", icon: "fa-wind", type: "gold" },
+                    { name: "Imunitas Elemen Es", icon: "fa-shield-halved", type: "purple" }
+                ]
+            }
+        };
+
+        let selectedRegionId = "sumatera";
+
+        function selectRegion(regionId) {
+            document.querySelectorAll('.region-card').forEach(card => {
+                card.classList.remove('border-gold', 'scale-102', 'shadow-goldglow');
+            });
+            const activeCard = document.getElementById(`card-${regionId}`);
+            if (activeCard) {
+                activeCard.classList.add('border-gold', 'scale-102', 'shadow-goldglow');
+            }
+
+            selectedRegionId = regionId;
+            const data = regionDetailsData[regionId];
+            const detailContainer = document.getElementById('region-detail-content');
+
+            detailContainer.style.opacity = '0';
+            detailContainer.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                let badgeTextClass = "";
+                let badgeBgClass = "";
+                if (data.badgeColor === "emerald") { badgeTextClass = "text-emerald-400"; badgeBgClass = "bg-emerald-500/20 border-emerald-500/30"; }
+                else if (data.badgeColor === "gold") { badgeTextClass = "text-gold"; badgeBgClass = "bg-gold/20 border-gold/30"; }
+                else if (data.badgeColor === "sky") { badgeTextClass = "text-sky-400"; badgeBgClass = "bg-sky-500/20 border-sky-500/30"; }
+                else if (data.badgeColor === "rose") { badgeTextClass = "text-rose-400"; badgeBgClass = "bg-rose-500/20 border-rose-500/30"; }
+                else if (data.badgeColor === "purple") { badgeTextClass = "text-purple-400"; badgeBgClass = "bg-purple-500/20 border-purple-500/30"; }
+
+                let elementsHTML = "";
+                data.elements.forEach(el => {
+                    let labelColorClass = el.type === "gold" ? "text-gold" : badgeTextClass;
+                    elementsHTML += `
+                        <span class="px-2.5 py-1 bg-charcoal/60 border border-gold/20 rounded-md text-xs ${labelColorClass}">
+                            <i class="fa-solid ${el.icon} mr-1.5"></i> ${el.name}
+                        </span>
+                    `;
+                });
+
+                detailContainer.innerHTML = `
+                    <div class="w-full lg:w-1/3 flex flex-col items-center text-center">
+                        <div class="relative w-44 h-44 bg-wood/80 border border-gold/30 rounded-2xl flex items-center justify-center shadow-innergold p-4 overflow-hidden">
+                            <img src="${data.image}" alt="${data.instrument}" class="w-full h-full object-contain animate-float drop-shadow-[0_0_12px_rgba(212,175,55,0.6)]">
+                            <div class="absolute bottom-2 right-2 text-xs font-semibold ${badgeTextClass}">${data.instrument}</div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-2/3 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="px-3 py-1 ${badgeBgClass} ${badgeTextClass} text-xs font-bold uppercase rounded-md border">${data.subtitle}</span>
+                            <span class="text-cream/50 text-xs">Tingkat Kesulitan: ${data.difficulty}</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-2xl md:text-3xl text-white">${data.title}</h4>
+                        <p class="text-cream/80 text-sm md:text-base leading-relaxed">
+                            ${data.description}
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            ${elementsHTML}
+                        </div>
+                    </div>
+                `;
+
+                detailContainer.style.opacity = '1';
+                detailContainer.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectRegion('sumatera');
+        });
+
+        // 4. Cultural Mini Quiz JS Logic
+        const quizData = [
+            {
+                question: "Manakah alat musik petik tradisional asal Danau Toba yang terbuat dari kayu?",
+                options: ["A. Angklung", "B. Hasapi", "C. Tifa", "D. Sasando"],
+                answer: 1 // B. Hasapi
+            },
+            {
+                question: "Sasando merupakan alat musik dawai dari NTT. Menurut klasifikasinya, Sasando termasuk jenis...",
+                options: ["A. Chordophone", "B. Aerophone", "C. Idiophone", "D. Membranophone"],
+                answer: 0 // A. Chordophone
+            },
+            {
+                question: "Alat musik Tifa yang dimainkan dengan cara dipukul berasal dari daerah...",
+                options: ["A. Sumatera", "B. Jawa", "C. Sulawesi", "D. Papua"],
+                answer: 3 // D. Papua
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+
+        const quizQuestionText = document.getElementById('quiz-question-text');
+        const quizOptionsContainer = document.getElementById('quiz-options-container');
+        const quizProgressText = document.getElementById('quiz-progress-text');
+        const quizScoreIndicator = document.getElementById('quiz-score-indicator');
+        const quizQuestionScreen = document.getElementById('quiz-question-screen');
+        const quizResultScreen = document.getElementById('quiz-result-screen');
+        const quizFinalScore = document.getElementById('quiz-final-score');
+        const quizResultDesc = document.getElementById('quiz-result-desc');
+        const quizResultIcon = document.getElementById('quiz-result-icon');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            quizQuestionText.textContent = currentQuestion.question;
+            quizProgressText.textContent = `Pertanyaan ${currentQuestionIndex + 1} dari ${quizData.length}`;
+            quizScoreIndicator.textContent = `Skor: ${userScore}`;
+
+            quizOptionsContainer.innerHTML = '';
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left text-xs bg-wood/50 hover:bg-wood border border-white/10 hover:border-gold/50 rounded-xl p-3 text-cream/90 transition-all duration-200 cursor-pointer";
+                button.textContent = option;
+                button.onclick = () => submitAnswer(index);
+                quizOptionsContainer.appendChild(button);
+            });
+        }
+
+        function submitAnswer(selectedIndex) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            const buttons = quizOptionsContainer.querySelectorAll('button');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === currentQuestion.answer) {
+                userScore++;
+                buttons[selectedIndex].className = "w-full text-left text-xs bg-emerald-950/80 border border-emerald-500 text-emerald-300 rounded-xl p-3 font-semibold transition-all duration-200";
+            } else {
+                buttons[selectedIndex].className = "w-full text-left text-xs bg-rose-950/80 border border-rose-500 text-rose-300 rounded-xl p-3 font-semibold transition-all duration-200";
+                buttons[currentQuestion.answer].className = "w-full text-left text-xs bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 rounded-xl p-3 transition-all duration-200";
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1200);
+        }
+
+        function showResult() {
+            quizQuestionScreen.classList.add('hidden');
+            quizResultScreen.classList.remove('hidden');
+
+            quizFinalScore.textContent = `${userScore} / ${quizData.length}`;
+
+            if (userScore === quizData.length) {
+                quizResultIcon.className = "fa-solid fa-trophy text-gold text-2xl animate-bounce";
+                quizResultDesc.innerHTML = "<span class='text-emerald-400 font-bold'>Luar Biasa!</span> Musik Tradisional Aman di Tanganmu!";
+            } else if (userScore >= 1) {
+                quizResultIcon.className = "fa-solid fa-award text-gold text-2xl animate-pulse";
+                quizResultDesc.innerHTML = "Wawasan yang bagus, mari perkecil penyebaran <span class='text-gold font-semibold'>Kabut Kelupaan</span>!";
+            } else {
+                quizResultIcon.className = "fa-solid fa-circle-xmark text-red-400 text-2xl animate-pulse";
+                quizResultDesc.innerHTML = "Ayo belajar lagi untuk menyelamatkan melodi suci!";
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userScore = 0;
+            quizResultScreen.classList.add('hidden');
+            quizQuestionScreen.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        resetQuiz();
+
+        // 5. Gallery Lightbox Logic with Mockup Injections
+        const galleryItems = [
+            {
+                title: "Menu Inventory & Koleksi",
+                desc: "Periksa detail, asal daerah, dan trivia sejarah instrumen",
+                html: `
+                <div class="w-full h-full flex items-center justify-center bg-black/40">
+                    <img src="Inventory.png" alt="Inventory" class="max-w-full max-h-full object-contain rounded-xl border border-gold/30">
+                </div>
+                `
+            },
+            {
+                title: "Persiapan Battle & Formasi",
+                desc: "Atur strategi formasi instrumen musik untuk mengeksploitasi kelemahan musuh",
+                html: `
+                <div class="w-full h-full flex items-center justify-center bg-black/40">
+                    <img src="Persiapan Battle.png" alt="Persiapan Battle" class="max-w-full max-h-full object-contain rounded-xl border border-gold/30">
+                </div>
+                `
+            },
+            {
+                title: "Pertempuran Melawan Kabut Kelupaan",
+                desc: "Lawan miasma kelupaan budaya dengan melantunkan serangan chord nada yang harmonis",
+                html: `
+                <div class="w-full h-full flex items-center justify-center bg-black/40">
+                    <img src="Contoh Gameplay.png" alt="Pertempuran Melawan Kabut Kelupaan" class="max-w-full max-h-full object-contain rounded-xl border border-gold/30">
+                </div>
+                `
+            }
+        ];
+
+        let activeLightboxIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxContainer = document.getElementById('lightbox-image-container');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxDescription = document.getElementById('lightbox-description');
+
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            const item = galleryItems[index];
+
+            lightboxContainer.innerHTML = item.html;
+            lightboxCaption.textContent = item.title;
+            lightboxDescription.textContent = item.desc;
+
+            lightbox.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function prevImage() {
+            activeLightboxIndex = (activeLightboxIndex - 1 + galleryItems.length) % galleryItems.length;
+            openLightbox(activeLightboxIndex);
+        }
+
+        function nextImage() {
+            activeLightboxIndex = (activeLightboxIndex + 1) % galleryItems.length;
+            openLightbox(activeLightboxIndex);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+
+</html>
